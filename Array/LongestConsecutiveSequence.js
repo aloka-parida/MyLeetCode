@@ -27,7 +27,7 @@ var longestConsecutive = function(nums) {
     let map=new Map();
     let ans=0;
     for(i=0; i<nums.length; i++){
-        map.set(nums[i],0); //set the initial value to 0 once traverse in next step make it to 1
+        map.set(nums[i],0); //set the initial value to 0 once traverse in next step make it to 1 to mark as visited
     }
     
     for(let num of nums){

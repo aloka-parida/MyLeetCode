@@ -27,7 +27,7 @@ function isValidSubsequence(array, sequence) {
   
     while (arrIdx<arrLen && seqIdx<seqLen)
       {
-        if(sequence[seqIdx]===array[arrIdx])//
+        if(sequence[seqIdx]===array[arrIdx])// Loop though array and check if all the the elements from sequence matches. As it's sequence all the match should be done in linear time
           seqIdx++;  // If matches moved to next
         arrIdx++ // Everytime move next ** if seqIdx matches then next sequence will be compared with rest of the array
       }

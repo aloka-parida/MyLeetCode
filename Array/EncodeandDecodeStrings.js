@@ -54,10 +54,11 @@ var encode= (strs) =>{
         for(let i=0; i<str.length; i++){
             //console.log(str.charCodeAt(i));
             //console.log('out  '+i);
+            //check if number and # combination is there
             if((str.charCodeAt(i)>='0'.charCodeAt(0) && (str.charCodeAt(i)<='9'.charCodeAt(0))) && str[i+1]=='#'){
                 //console.log(i);
-                ans.push(str.slice(i+2,i+parseInt(str[i])+2));
-                i+= parseInt(str[i])+1;
+                ans.push(str.slice(i+2,i+2+parseInt(str[i])));// start index +2 to avoid the number#
+                i+= parseInt(str[i])+1; //set i to next number+#
             }
             
         }

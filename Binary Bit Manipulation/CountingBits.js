@@ -31,26 +31,39 @@ Constraints:
  * @return {number[]}
  */
 var countBits = function(n) {
-    /* arrResult=[];
-    offSet=0;
-    for(i=0; i<=n ; i++){
+    let arrResult=[]//new Array(n+1).fill(0);
+    arrResult[0] = 0 // First bit always 0 
+    offSet=1;
+    for(i=1; i<=n ; i++){
 
         if(offSet * 2 == i )
             offSet = i;
 
-        arrResult.push(1+)
+        arrResult[i]=1 + arrResult[i-offSet] // 1+(n-offset) (2 power n,  0,2,4,8,16)
     }
- */
+    return arrResult;
+ /*
 
      let arrResult=[];
  
     for(i=0; i<=n ; i++){
-        console.log(i.toString(2))
-        console.log(i.toString(2).split('1'))
+        //console.log(i.toString(2))
+        //console.log(i.toString(2).split('1'))
         arrResult.push(i.toString(2).split('1').length-1)
     }
     return arrResult;
+    */
 };
 
-n = 20
+
+n = 2
 console.log(countBits(n));
+
+/*
+0
+[ '0' ]
+1
+[ '', '' ]
+10
+[ '', '0' ]
+*/

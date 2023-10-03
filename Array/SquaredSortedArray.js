@@ -35,17 +35,17 @@ function sortedSquaredArray(array) {
       {
         leftsqVal=Math.pow(array[left],2)
         rightsqVal=Math.pow(array[right],2)
-        console.log('leftsqVal'+ leftsqVal)
-        console.log('rightsqVal'+ rightsqVal)
-        if(leftsqVal<rightsqVal){
-          arrResult[ResIdx]=rightsqVal;
+        //console.log('leftsqVal'+ leftsqVal)
+        //console.log('rightsqVal'+ rightsqVal)
+        if(leftsqVal<rightsqVal){ 
+          arrResult[ResIdx]=rightsqVal; // Max value to be updated from the end of array
           right--
         }
         else{
-          arrResult[ResIdx]=leftsqVal;
+          arrResult[ResIdx]=leftsqVal; // If left value is greater
           left++
         }
-          ResIdx--
+          ResIdx--  // reduce the result array index to store the next bigger value
       }
     return arrResult;
   }

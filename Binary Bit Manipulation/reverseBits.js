@@ -32,13 +32,14 @@ Follow up: If this function is called many times, how would you optimize it? */
  * @return {number} - a positive integer
  */
 var reverseBits = function(n, revbit = 0) {
-    bit=0;
+    bit=0; //32 0s
+    let revbit=0;
     for (i=0; i<32; i++){
-     bit= (n>>i) & 1  // for 101 bit will be  000000000..0001 as all other will be 0
+     bit= (n>>i) & 1  // remove i no of digits from right & 1 will make all other 0 except last. ??for 101 bit will be  000000000..0001 as all other will be 0
       revbit = revbit | (bit << (31-i)) // this will place 1 into 31st position with or condition. First time revBit will be all 0
         
     }
-    return revbit>>>0;//https://www.geeksforgeeks.org/what-is-javascript-operator-and-how-to-use-it/
+    return revbit>>>0;//https://www.geeksforgeeks.org/what-is-javascript-operator-and-how-to-use-it/ returns a 32-bit non-negative integer. 
 };
 
 n = 1256;

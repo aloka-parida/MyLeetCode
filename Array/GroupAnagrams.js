@@ -47,7 +47,7 @@ strs[i] consists of lowercase English letters. */
 var groupAnagrams = function(strs) {
     let resMap=new Map();
     for(const s of strs){
-        const keyArr=Array(26).fill(0); //First fill all 26 with 0
+        const keyArr=Array(26).fill(0); //First fill all 26 with 0  // To generate key
         for (i=0; i<s.length; i++){
             const asciiNo= s.charCodeAt(i) //Find the Ascii no
             keyArr[asciiNo-97] +=1;  // Deduct with 97 or 'a'.charCodeAt(0) to start from 0,1,2,3..26

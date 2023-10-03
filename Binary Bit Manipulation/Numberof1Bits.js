@@ -54,7 +54,7 @@ var hammingWeight = function(n) {
 
     let sum=0
     while(n!==0){
-        n &= (n-1);
+        n &= (n-1); //This formula works for the no of 1s, if 3 1s then it loop 3 times before it will be 00000..000
         sum++;
     }
     return sum;

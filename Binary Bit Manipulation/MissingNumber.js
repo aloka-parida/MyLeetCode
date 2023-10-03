@@ -44,7 +44,7 @@ All the numbers of nums are unique. */
 var missingNumber = function(nums) {
     let missingno=0;
     for(i=0; i<=nums.length; i++){
-        missingNumber ^= i ^ nums[i];//All matching nos became 0 only mising no will stay as it is
+        missingNumber ^= i ^ nums[i];//All matching nos became 0 only mising no will stay as it is  XOR operator
     }
     return missingNumber;
 };

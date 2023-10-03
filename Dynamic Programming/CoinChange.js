@@ -37,12 +37,14 @@ Constraints:
 var coinChange = function(coins, amount) {
     if(amount<=0) return 0
     let coinsDp=[];
-    coinsDp[0]=0;
+    coinsDp[0]=0; // Create an array of amount+1 and calculate coins required for each anount e.g 1-12. 0 position will always have 0. Once we will fill up 1,2,3.. we can use these previous values to calculate current
+    //suppose current example to make 1 we need 1 coin, to make 2 we need 1+1(2 coins which we can write 1 + (i-1) --> i-1 is for reminder
     for(i=1; i<=amount; i++){
-        coinsDp[i] = amount+1;
+        coinsDp[i] = amount+1; // Make all dp values to 12
         for(j=0; j<coins.length; j++){
             if(coins[j]<=i){
                 //console.log('inside  '+ (1+ coinsDp[i-coins[j]]))
+                //1+ coinsDp[i-coins[j]]  1 for the coin itself and coinsDp[i-coins[j]]  for getting the value for reminder from dp.
                 coinsDp[i] = Math.min(coinsDp[i], 1+ coinsDp[i-coins[j]])
             }
         }
@@ -51,5 +53,5 @@ var coinChange = function(coins, amount) {
     return coinsDp[amount]<= amount ? coinsDp[amount] : -1;
 };
 
-coins = [2,3,5]
-console.log(coinChange(coins,5));
+coins = [1,5,6,9]
+console.log(coinChange(coins,11));

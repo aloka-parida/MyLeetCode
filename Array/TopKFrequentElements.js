@@ -37,15 +37,15 @@ var topKFrequent = function(nums, k) {
         const val = mp.get(el) || 0;
         mp.set(el, val + 1);
     });
-    console.log(mp);
+    //console.log(mp);
     for ( let [key, value] of mp ) {
         const prev = arr[value] || [];
-        console.log(prev)
+        //console.log(prev)
         prev.push(key);
-        console.log('push ' + prev)
+        //console.log('push ' + prev)
         arr[value] = prev;
     }
-   console.log('Outside : '+arr);
+   //console.log('Outside : '+arr);
     arr.reverse();
     for (let el of arr) {
         if (k < 1) break;
