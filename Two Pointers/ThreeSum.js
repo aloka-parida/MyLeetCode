@@ -52,8 +52,20 @@ var threeSum = function(nums) {
                 arrResult.push([nums[i] , nums[left] , nums[right]])
                 left++;
                 right--;
-                if (nums[left] === nums[left - 1] && left < right) {// ignore duplicate values
+                // Skip duplicate left values
+                while (
+                    left < right &&
+                    nums[left] === nums[left - 1]
+                ) {
                     left++;
+                }
+
+                // Skip duplicate right values
+                while (
+                    left < right &&
+                    nums[right] === nums[right + 1]
+                ) {
+                    right--;
                 }
             }else if(sum>0)// We need to find a smaller number so we will do right-- to take next small number
                 right--

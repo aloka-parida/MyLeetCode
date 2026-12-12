@@ -38,15 +38,23 @@ var palidrome=(str)=>{
     And the ^ inside the brackets means "anything not in these brackets". */
    //************** */ let str=s.toLowerCase().replace(/[^a-z0-9]/g,""); //O(N) space complexisity
     // console.log(str)
+    const isAlphaNumeric=(chr)=>{
+        return (chr>='a' && chr<='z' || chr>='0' && chr<='9');
+    };
+    //str=str.toLowerCase().replace(/[^a-z0-9]/g,""); //O(N) space complexisity
     let [leftindex,rightIndex]=[0, str.length-1]
+    console.log(str)
     str= str.toLowerCase();
     while (leftindex<rightIndex){
-        if(!(str[leftindex]>='a' && str[leftindex]<='z' || str[leftindex]>='0' && str[leftindex]<='9')){
+        //This is without regexs
+        if(!(isAlphaNumeric(str[leftindex]))){
             leftindex++; continue;
         }
-        if(!(str[rightIndex]>='a' && str[rightIndex]<='z' || str[rightIndex]>='0' && str[rightIndex]<='9')){
+        if(!(isAlphaNumeric(str[rightIndex]))){
             rightIndex--; continue;
         }
+
+
         //console.log('str[leftindex]' + str[leftindex])
         //console.log('str[rightIndex]' + str[rightIndex])
         if(str[leftindex]!==str[rightIndex]){
@@ -68,4 +76,4 @@ return true;
     console.log(isPalidrome) */
 }
 
-console.log( palidrome('A man, &**a oplan, a canal: Panama'))
+console.log( palidrome('A man, &**a 0plan, a canal: Panama'))
