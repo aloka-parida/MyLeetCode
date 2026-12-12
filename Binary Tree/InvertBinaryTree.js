@@ -51,10 +51,10 @@ The number of nodes in the tree is in the range [0, 100].
 var invertTree = (root) => {
     const isBaseCase = root === null;
     if (isBaseCase) return root;
-    console.log(root)
-       console.log(root.length)
-    console.log([ root ])
-    console.log([ root ].length)
+    //console.log(root)
+     //  console.log(root.length)
+    //console.log([ root ])
+    //console.log([ root ].length)
     bfs([ root ]);
 
     return root;
@@ -63,14 +63,14 @@ var invertTree = (root) => {
 const bfs = (queue) => {
     while (queue.length) {
         for (let i = (queue.length - 1); 0 <= i; i--) {
-            const node = queue.shift();
-            console.log('--')
-            console.log(i)
-            console.log(node)
+            const node = queue.shift(); // Change the root to new node
+            //console.log('--')
+            //console.log(i)
+            //console.log(node)
             const left = node.right;
-            console.log(left)
+            //console.log(left)
             const right = node.left;
-            console.log(right)
+            //console.log(right)
             node.left = left;
             node.right = right;
 

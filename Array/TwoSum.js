@@ -64,4 +64,4 @@ for(let i=0;i<len;i++){
 return []
 }
 nums = [2,7,11,15];
-console.log(twosum(nums,9));
+console.log('Results: '+twosum(nums,9));

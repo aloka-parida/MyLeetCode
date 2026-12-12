@@ -32,7 +32,7 @@ var rotate = function(matrix) {
     let len = matrix.length;
     for(let row=0; row<len; row++){
        
-        for(let col=row; col<len; col++){ //swap with same row and column numbers
+        for(let col=row; col<matrix[0].length; col++){ //swap with same row and column numbers
 
 
         [matrix[row][col], matrix[col][row]]= [matrix[col][row], matrix[row][col]];

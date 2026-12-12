@@ -48,7 +48,7 @@ var coinChange = function(coins, amount) {
                 coinsDp[i] = Math.min(coinsDp[i], 1+ coinsDp[i-coins[j]])
             }
         }
-                console.log('i '+ i +'  coinsDp[i] '+  coinsDp[i])
+                //console.log('i '+ i +'  coinsDp[i] '+  coinsDp[i])
     }
     return coinsDp[amount]<= amount ? coinsDp[amount] : -1;
 };

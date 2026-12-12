@@ -38,6 +38,8 @@ var encode= (strs) =>{
         // write your code here
         let encStr='';
         for (const str of strs){
+            // Example:
+            // "lint" -> "4#lint" the length 4 will help to substring.
             encStr += str.length + '#' + str;
         }
         return encStr;
@@ -47,26 +49,69 @@ var encode= (strs) =>{
      * @param str: A string
      * @return: decodes a single string to a list of strings
      */
-   var decode= (str) =>{
-        // write your code here
-        let ans =[];
-        //console.log('l'.charCodeAt(0))
-        for(let i=0; i<str.length; i++){
-            //console.log(str.charCodeAt(i));
-            //console.log('out  '+i);
-            //check if number and # combination is there
-            if((str.charCodeAt(i)>='0'.charCodeAt(0) && (str.charCodeAt(i)<='9'.charCodeAt(0))) && str[i+1]=='#'){
-                //console.log(i);
-                ans.push(str.slice(i+2,i+2+parseInt(str[i])));// start index +2 to avoid the number#
-                i+= parseInt(str[i])+1; //set i to next number+#
-            }
+//    var decode= (str) =>{
+//         // write your code here
+//         let ans =[];
+//         //console.log('l'.charCodeAt(0))
+//         for(let i=0; i<str.length; i++){
+//             //console.log(str.charCodeAt(i));
+//             //console.log('out  '+i);
+//             //check if number and # combination is there
+//             if((str.charCodeAt(i)>='0'.charCodeAt(0) && (str.charCodeAt(i)<='9'.charCodeAt(0))) && str[i+1]=='#'){
+//                 //console.log(i);
+//                 ans.push(str.slice(i+2,i+2+parseInt(str[i])));// start index +2 to avoid the number#
+//                 i+= parseInt(str[i])+1; //set i to next number+#
+//             }
             
+//         }
+//         return ans;
+//     } 
+/**
+ * Decodes the encoded string back into an array of strings.
+ *
+ * @param {string} s
+ * @return {string[]}
+ */
+function decode(s) {
+
+    const result = [];
+
+    let i = 0;
+
+    // Continue until the entire encoded string is processed
+    while (i < s.length) {
+
+        // Find the '#' separator
+        let j = i;
+
+        while (s[j] !== "#") {
+            j++;
         }
-        return ans;
-    } 
+
+        // Extract length before '#'
+        //
+        // Example:
+        // "4#lint"
+        // length = 4
+        const length = parseInt(s.substring(i, j));
+
+        // Move to first character of actual string
+        const start = j + 1;
+
+        // Extract exactly 'length' characters
+        const word = s.substring(start, start + length);
+
+        result.push(word);
+
+        // Move pointer to next encoded word
+        i = start + length;
+    }
+
+    return result;
+}
 
     strs = ["lint","code","love","you"];
-    console.log(encode(strs));
+    console.log('Encode'+encode(strs));
 
     str ='4#lint4#code4#love3#you'
-    console.log(decode(str));
+    console.log('Decode'+decode(str));

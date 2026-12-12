@@ -45,11 +45,9 @@ var addTwoNumbers = function(l1, l2) {
     while(l1 || l2){
         let l1val= l1 ? l1.val : 0
         let l2val= l2 ? l2.val : 0
-
-        console.log('l1val  ' + l1val)
-        console.log('l2val  ' + l2val)
-
-        
+       // console.log('l1val  ' + l1val)
+       // console.log('l2val  ' + l2val)
+       
         let sum= l1val+l2val+carry;
         carry=0;
         if(sum>9){

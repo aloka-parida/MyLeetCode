@@ -32,10 +32,10 @@ var isAnagram = (s, t, map = new Map()) => {
         //console.log(map);
     }
     for (i=0; i<t.length; i++){
-        if(!map.has(t[i])) return false; // if char is not present in map means not equal chars
+        if(!map.has(t[i]) || map.get(t[i]) === 0) return false; // if char is not present in map means not equal chars
         const count=map.get(t[i]) -1
         map.set(t[i],count);
-        //console.log(map);
+        console.log('Map'+ i+ '::'+map);
     }
   /*   for (const [char,count] of map){
         if(count!==0) return false;
@@ -45,5 +45,5 @@ var isAnagram = (s, t, map = new Map()) => {
 }
 
 
-s = "anagram", t = "nagaram"
-console.log(isAnagram(s,t))
+s = "aab", t = "abb"
+console.log('Results: '+isAnagram(s,t))

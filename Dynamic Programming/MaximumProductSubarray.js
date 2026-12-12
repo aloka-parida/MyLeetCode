@@ -30,7 +30,7 @@ var maxProduct = function(nums) {
    let [left,right,maxSum] = [1,1,nums[0]]
    const len=nums.length;
    for(let i=0; i<len ; i++){
-    left = left == 0 ? 1 : left;
+    left = left == 0 ? 1 : left; //to avoid multiply by 0
     right = right == 0 ? 1 : right;
 
     left *= nums[i];

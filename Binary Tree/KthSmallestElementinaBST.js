@@ -1,4 +1,6 @@
-/* Given the root of a binary search tree, and an integer k, return the kth smallest value (1-indexed) of all the values of the nodes in the tree.
+/* 
+
+Given the root of a binary search tree, and an integer k, return the kth smallest value (1-indexed) of all the values of the nodes in the tree.
 
 Example 1:
 
@@ -31,21 +33,20 @@ Follow up: If the BST is modified often (i.e., we can do insert and delete opera
  * @return {number}
  */
 var kthSmallest = function(root, k) {
-    const tn= inOrderTraverse(root);
-       console.log(tn);
-       
-       return tn[k-1];// kth smallest element as it's in the sorted format. (BST in order makes sorted)
-   };
-   
-   const inOrderTraverse=(root,treeNode =[], height=1,k)=>{
-       if(root===null) return null
-   
-       const root1= inOrderTraverse(root.left,treeNode);
-       if(root) treeNode.push(root.val) //Add value
-       
-       const root2=inOrderTraverse(root.right,treeNode);
-       
-       console.log(height)
-       return treeNode;
-   
-   }
+    const tn= inOrderTraverse(root);// Inorder traversal in a BST sort the number in ASC order
+          console.log(tn);
+          
+          return tn[k-1];// kth smallest element as it's in the sorted format. (BST in order makes sorted)
+      };
+      
+      const inOrderTraverse=(root,treeNode =[])=>{
+          if(root===null) return null
+      
+          const root1= inOrderTraverse(root.left,treeNode);
+          if(root) treeNode.push(root.val) //Add value
+          
+          const root2=inOrderTraverse(root.right,treeNode);
+          
+          return treeNode;
+      
+      }

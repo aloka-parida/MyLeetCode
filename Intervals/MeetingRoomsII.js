@@ -19,25 +19,57 @@ Input: intervals = [(2,7)]
 Output: 1
 Explanation: 
 Only need one meeting room
+
+Input: intervals = [(0,30),(5,10),(10,15)]
+
+[0,5,10]
+[10,15,30]
+
  */
 
 var meetingRoomsRequired = (intervals) =>{
-    intervals.sort((a,b)=>a[0]-b[0]);
-    if(intervals.length<=0) return 0;
-    let prev=intervals.shift();
-    let [len, count]= [intervals.length,1];
+   
+if(!intervals || intervals.length<=0) return 0;
+const start=intervals.map((interval)=> interval[0]).sort((a,b)=>(a-b))
+const end=intervals.map((interval)=> interval[1]).sort((a,b)=>(a-b))
 
-    for(i=0; i<len; i++){
-        //console.log(prev[1])
-        //console.log(intervals[i][0])
-        if(prev[1]>intervals[i][0]){
-            count++;
-            prev=intervals[i];
-        }
-            
+let [endpos, count]=[0,0]
+//console.log(start)
+//console.log(end) 
+for(i=0; i<intervals.length; i++){
+    //console.log(start[i])
+    //console.log(end[endpos])    
+   // console.log('----')
+    if(start[i] < end[endpos]){
+        count++;
     }
+    else{
+        endpos++
+    }
+    console.log(count)
+}
 return count;
+
+
+/* let [e,s, count,res]=[0,0,0,0]
+while(s<intervals.length){
+    console.log(start[s])
+    console.log(end[e])    
+    console.log('----')
+    if(start[s] < end[e]){
+        count++; 
+    }
+    else{
+        e++
+        count--
+    }
+   console.log(count)     
+    s++;
+    res=Math.max(res, count)
+}
+return res; */
 }
 
-let intervals = [[0,30],[5,10],[15,20]]
+
+let intervals = [[0,30],[5,10],[10,15],[30,40],[35,45] ]
 console.log(meetingRoomsRequired(intervals))

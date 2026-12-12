@@ -50,7 +50,7 @@ The number of nodes in the tree is in the range [0, 104].
 2
  */
 
-var maxDepth = function(root) {
+/* var maxDepth = function(root) {
     if(root===null)  return 0
 
     const height = bfs([[root,0]])
@@ -61,9 +61,9 @@ var maxDepth = function(root) {
 const bfs = (queue, height = 0) => {
     while(queue.length){
         for(let i=(queue.length-1); 0<=i; i--){
-            console.log(i)
-            console.log(queue)
-            console.log('-----')
+            //console.log(i)
+           // console.log(queue)
+            //console.log('-----')
             const [root, depth] = queue.shift();
              height = Math.max(height, (depth+1))
             if(root.left) queue.push([root.left, depth+1])
@@ -72,7 +72,23 @@ const bfs = (queue, height = 0) => {
         }
     }
     return height;
-};
+}; */
+
+var maxDepth = function(root) {
+    if (root===null) return []
+       let queue = [root]
+       let height=0
+       while(queue.length){
+           for (let i = (queue.length - 1); 0 <= i; i--) {
+               const node = queue.shift(); // Time O(N) ... This can be O(1) if we use an actual queue data structure
+               if (node.left) queue.push(node.left);
+               if (node.right) queue.push(node.right);
+   
+           }
+           height++
+       }
+       return height;
+   };
 
 /**
  * [3,9,20,null,null,15,7]

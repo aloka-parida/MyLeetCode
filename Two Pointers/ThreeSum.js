@@ -42,7 +42,7 @@ var threeSum = function(nums) {
     nums.sort((a,b)=>a-b);
 
     console.log(nums);
-    for(i=0; i<len-2; i++){
+    for(i=0; i<len-2; i++){// as it's triplet we need min 2 elements to sum that's why len-2
         if (nums[i]>0) break; //As it's sorted no more 0 possible
         if (i > 0 && nums[i] === nums[i - 1]) continue; //if current number= previous number go to next as we don't want to keep duplicates
         let [left,right] = [i+1 , len-1] // we will start adding i from for loop and i+1 in while

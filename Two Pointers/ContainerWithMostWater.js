@@ -34,8 +34,8 @@ n == height.length
 var maxArea = function(height) {
     let [left,right,maxarea] = [0, height.length-1,0];
     while (left < right){
-        if(height[left]<height[right]){
-            maxarea = Math.max(maxarea, height[left]*(right-left))
+        if(height[left]<height[right]){  // Left is smaller
+            maxarea = Math.max(maxarea, height[left]*(right-left)) // left * distance between left and right
             left++;
         }else{
             maxarea = Math.max(maxarea, height[right]*(right-left))

@@ -38,7 +38,7 @@ while(num>0){
   num=parseInt(num / 10)
 
 }
-    return (orgno===revno ? true : false)
+    return orgno===revno;
 }
 
 

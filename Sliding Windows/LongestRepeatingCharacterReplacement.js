@@ -31,9 +31,9 @@ var characterReplacement = (s, k) =>{
 
     for (let right=0; right<s.length; right++){
         let len= right-left+1;
-        map.set(s[right], 1 + (map.get(s[right])||0));
-        if((len - Math.max(...map.values()))>k){
-            map.set(s[left], map.get(s[right]) -1)
+        map.set(s[right], 1 + (map.get(s[right])||0));// put each character and count
+        if((len - Math.max(...map.values()))>k){// if len- max character count>k we are done with left pointer, increase one to check next max
+            map.set(s[left], map.get(s[right]) -1) // as left pointer moved 1 place we need to deduct the count of that char
             left++
         }
         len= right-left+1;

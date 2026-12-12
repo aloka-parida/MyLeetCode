@@ -44,10 +44,10 @@ The number of nodes in the tree is in the range [1, 104].
 var isValidBST = function(root) {
     
 
-    const tn= inOrderTraverse(root);
+    const tn= inOrderTraverse(root); //It will sort the BST
     console.log(tn);
     for(i=1; i<tn.length; i++){
-        if(tn[i]<tn[i-1])
+        if(tn[i]<tn[i-1]) // if curr<prev it's not sorted means no BST
             return false;
     }
     return true;

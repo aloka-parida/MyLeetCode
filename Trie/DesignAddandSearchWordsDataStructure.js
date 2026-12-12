@@ -1,4 +1,5 @@
 /*  https://www.youtube.com/watch?v=dj62OL9FC40
+https://leetcode.com/problems/design-add-and-search-words-data-structure/submissions/918162840/
 https://www.youtube.com/redirect?event=video_description&redir_token=QUFFLUhqa2FFYnRQVDNPTjdhdGQwWUpuX2tvaFJoUDJ0d3xBQ3Jtc0ttb2JMLUVxRTk4Sm1xYjJKNnBTZkc2RTR5MWxvTWt0dW0zVEl3eDRjOWE4WDA5Q2o4X29Ta2ZUMW9PTkR3TnRuREpySG9kSTk2SkFRbmgtSkVaMzdiQU9fVlBLYjdpbkw0ak5yWVQ4YWV5VTFGRkV2bw&q=https%3A%2F%2Fleetcode.com%2Fproblems%2Fdesign-add-and-search-words-data-structure%2Fsubmissions%2F918162840%2F&v=dj62OL9FC40
 
 Neetcode

@@ -42,6 +42,8 @@ grid[i][j] is '0' or '1'. */
 var numIslands = function(grid) {
     let [rows,columns,noOfIsland] = [grid.length, grid[0].length,0]
     let directions =[[1,0],[-1,0],[0,1],[0,-1]]  // right,left, up,down
+
+
     var dfs = (i,j) =>{
         grid[i][j]=2 //to mark visited
         let x,y
@@ -54,6 +56,8 @@ var numIslands = function(grid) {
     return;
     }
 
+
+    
     for(let i=0; i<rows; i++){
         for(let j=0; j<columns; j++){
             if(grid[i][j] == 1){

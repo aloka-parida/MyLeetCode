@@ -53,37 +53,37 @@ var mergeTwoLists = function(list1, list2) {
     let sentinel = tail = new ListNode();
 
     while (list1 && list2) {/* Time O(N + M) */
-    console.log(list1.val + '  '+ list2.val)
+    //console.log(list1.val + '  '+ list2.val)
         const isL2Greater = list1.val <= list2.val;
         const isL2Less = list2.val < list1.val;
 
         if (isL2Greater) {
-            console.log('Inside isL2Greater');
-            console.log(list1);
+            //console.log('Inside isL2Greater');
+            //console.log(list1);
             tail.next = list1;
-            console.log(tail);
+            //console.log(tail);
             list1 = list1.next;
-            console.log(list1);
+            //console.log(list1);
         }
 
         if (isL2Less) {
-            console.log('Inside isL2Less');
-            console.log(list2);
+            //console.log('Inside isL2Less');
+           // console.log(list2);
             tail.next = list2;
-            console.log(tail);
+           // console.log(tail);
             list2 = list2.next;
-            console.log(list2);
+            //console.log(list2);
         }
 
         tail = tail.next;
-        console.log(sentinel);
+        //console.log(sentinel);
     }
-console.log(' 1 '+list1);
-console.log(list2);
+//console.log(' 1 '+list1);
+//console.log(list2);
     tail.next = list1 || list2;
-console.log(tail.next);
-console.log(sentinel.next);
-console.log(sentinel);
+//console.log(tail.next);
+//console.log(sentinel.next);
+//console.log(sentinel);
     return sentinel.next;
 };
 

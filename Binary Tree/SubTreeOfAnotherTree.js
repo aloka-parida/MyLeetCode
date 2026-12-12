@@ -43,8 +43,8 @@ The number of nodes in the subRoot tree is in the range [1, 1000].
 var isSubtree = function(root, subRoot) {
     let strRoot= traverseTree(root);
     let strSubRoot= traverseTree(subRoot);
-    console.log(strRoot)
-    console.log(strSubRoot)
+    //console.log(strRoot)
+    //console.log(strSubRoot)
     return (strRoot.includes(strSubRoot));
  };
  

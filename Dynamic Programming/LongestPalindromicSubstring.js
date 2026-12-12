@@ -43,11 +43,8 @@ var longestPalindrome = function(s) {
             }
             left--;
             right++;
-
         }
-
     }
-
     for(i=0; i<s.length; i++){
         longestpalidrome(i-1,i+1)
         longestpalidrome(i-1,i)

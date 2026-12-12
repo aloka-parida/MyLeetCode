@@ -38,8 +38,8 @@ nums is sorted and rotated between 1 and n times. */
 var findMin = function (nums) {
     let [left, right,minNum] = [0 , nums.length-1,Number.MAX_SAFE_INTEGER]
     while (left<right){
-        const mid= Math.round((left+right)/2);
-        if(nums[mid]>=nums[left]){
+        const mid= Math.round((left+right)/2); //const mid = (left + right) >> 1;
+        if(nums[mid]>=nums[left]){// left part is sorted move right to find min
             minNum=Math.min(minNum,nums[left])
             left=mid+1;
         }

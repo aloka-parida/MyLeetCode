@@ -59,22 +59,22 @@ var removeNthFromEnd = function(head, n) {
     const length=Nthlen(head,n);
     if(length<0) return head.next;
     const curr = moveNode(head, length);  /* Time O(N) */
-    console.log(curr)
+    //console.log(curr)
     curr.next = curr.next.next; // 3 will point 5
     return head;
     
 };
 
-const Nthlen = (curr, n, len=0)=>{   
+const Nthlen = (curr, n, len=0)=>{   // loop though the list node and determine the n-1th position. FYI Nth position from last
     while(curr){
         curr=curr.next;
         len++
     }
     return (len-n)-1; //2
 }
-const moveNode = (current, length) => {
+const moveNode = (current, length) => { // go to the n-1th position
  while(length){
-     console.log(length)
+     //console.log(length)
     current=current.next;
     length--;
 }

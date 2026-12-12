@@ -1,4 +1,5 @@
 /**
+ * Neet code
  * You are given an array prices where prices[i] is the price of a given stock on the ith day.
 
 You want to maximize your profit by choosing a single day to buy one stock and choosing a different day in the future to sell that stock.
@@ -34,7 +35,7 @@ var maxProfit = function(prices) {
     let [left,right,max]=[0,1,0];
     const len=prices.length;
     while (right<len){
-    if(prices[right]<=prices[left])
+    if(prices[right]<=prices[left]) // set the left pointer to min amount to get max profit
         left=right;
         const curProfit=prices[right]-prices[left];
         max=Math.max(max,curProfit);
