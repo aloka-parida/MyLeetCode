@@ -16,7 +16,20 @@ Example 3:
 
 Input: head = []
 Output: [] */
+/*
+To resolve this reverse the pointers. First node next should be null instead of last node. 
+2nd node pointer should point to first node etc.
 
+For every node, I save the next node, reverse the current node's pointer, 
+and then advance my pointers. This prevents me from losing access to the remaining list 
+while reversing it in-place.
+
+next = curr.next;   // Save
+curr.next = prev;   // Reverse
+prev = curr;        // Move
+curr = next;        // Move
+
+/*
 
  // Definition for singly-linked list.
  function ListNode(val, next) {
@@ -30,17 +43,18 @@ Output: [] */
  */
 var reverseList = function(head) {
     let [prev, curr, next] = [null, head, null]
+    // Process every node once. Once curr null end of linked list.
     while (curr) {/* Time O(N) */
-    //console.log(curr);
+    // #1 Save the next node before breaking the link
     next = curr.next;
-    //console.log(next);
+    // #2 Reverse the link
     curr.next = prev;
-    //console.log(prev);
+    // #3 Move prev one step forward
     prev = curr;
-    //console.log(prev);
+    // #4 Move curr one step forward
     curr = next;
 }
-
+// prev becomes the new head
 return prev;
 
 };

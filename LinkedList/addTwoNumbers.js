@@ -19,6 +19,21 @@ Example 3:
 Input: l1 = [9,9,9,9,9,9,9], l2 = [9,9,9,9]
 Output: [8,9,9,9,0,0,0,1]
 */
+/**
+ * Add Two Numbers
+ *
+ * Each linked list stores a number in reverse order.
+ *
+ * Example:
+ * l1 = 2 -> 4 -> 3  (342)
+ * l2 = 5 -> 6 -> 4  (465)
+ *
+ * Result:
+ * 7 -> 0 -> 8       (807)
+ *
+ * Time Complexity: O(max(m, n))
+ * Space Complexity: O(max(m, n))
+ */
 
 /**
  * Definition for singly-linked list.
@@ -40,7 +55,10 @@ Output: [8,9,9,9,0,0,0,1]
 
 var addTwoNumbers = function(l1, l2) {  
     let carry=0;
+    // Dummy node simplifies list construction.
+    // Avoids special handling for first node.
     let head= new ListNode(0);
+    // Pointer used to build the result list.
     let retlist= head;
     while(l1 || l2){
         let l1val= l1 ? l1.val : 0
@@ -54,7 +72,9 @@ var addTwoNumbers = function(l1, l2) {
             sum=sum % 10;
             carry=1
         }
+        // Create new node containing current digit.
         retlist.next=new ListNode(sum)
+        // Move result pointer forward.
         retlist=retlist.next;
         if(l1) l1=l1.next
         if(l2) l2=l2.next

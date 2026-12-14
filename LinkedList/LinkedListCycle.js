@@ -34,8 +34,26 @@ The number of the nodes in the list is in the range [0, 104].
 pos is -1 or a valid index in the linked-list.
  
 
-Follow up: Can you solve it using O(1) (i.e. constant) memory? */
-
+Follow up: Can you solve it using O(1) (i.e. constant) memory? 
+use Floyd's Tortoise and Hare algorithm. Two pointers start at the head. The slow pointer moves one step and the fast pointer moves two steps. If a cycle exists, the fast pointer will eventually catch the slow pointer because it gains one node per iteration inside the cycle. If the fast pointer reaches null, the list has no cycle. This gives O(n) time complexity and O(1) space complexity.
+*/
+/*
+             * Why does this work?
+             *
+             * Assume:
+             * Slow moves 1 step per iteration.
+             * Fast moves 2 steps per iteration.
+             *
+             * Once both pointers enter the cycle:
+             * - Fast gains 1 node on slow every iteration.
+             * - Relative speed = 2 - 1 = 1.
+             *
+             * Since the distance between them decreases by
+             * 1 node each iteration inside the cycle,
+             * fast will eventually catch slow.
+             *
+             * Maximum time to meet is the length of the cycle.
+             */
 /**
  * Definition for singly-linked list.
  * function ListNode(val) {
@@ -53,6 +71,7 @@ var hasCycle = function(head) {
     while (fast && fast.next){
         slow= slow.next;
         fast=fast.next.next;
+        // Slow pointer moves one node at a time. Fast pointer moves two nodes at a time. If they meet, a cycle exists.
         if(slow==fast){ // 2-1 so each cycle the diff is one so it will take max the length time to reach slow.
             return true;
             break;

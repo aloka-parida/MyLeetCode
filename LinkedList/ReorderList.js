@@ -28,6 +28,51 @@ The number of nodes in the list is in the range [1, 5 * 104].
 1 <= Node.val <= 1000
 
 
+/**
+ * Find the midpoinr
+ * Reverse the second half
+ * Join them again
+ */
+
+/*
+e.x 1 → 2 → 3 → 4 → 5. Mid will be (3). reverse(3).
+First half :  1 → 2 → 3.  reverse 2nd half: 5 → 4 → 3 
+Notice 3 exists in both chains because we never disconnected the first half. 
+That's okay because the merge logic handles it.
+
+Reorder logic:
+Initial step:
+first  = 1
+second = 5
+
+Save first.next:        next = first.next;  next=2
+Link first -> second:   first.next = second;  1->5
+Move first:             first = next;  first = 2
+
+Save first.next:        next = second.next;  next=4
+Link second -> first:   second.next = first;  1->5->2
+Move second:            second = next;   second = 4
+
+Current State after 1st iteration:
+
+1 → 5 → 2
+
+first  = 2
+second = 4
+
+Iteration 2
+next = first.next;  next = 3
+first.next = second;  1 → 5 → 2 → 4
+first = next;  first = 3
+next = second.next;  next = 3
+second.next = first;   1 → 5 → 2 → 4 → 3
+second = next;  second = 3
+
+Now second.next === null so loop stops
+
+
+*/
+/*
  * Definition for singly-linked list.
  * function ListNode(val, next) {
  *     this.val = (val===undefined ? 0 : val)
@@ -62,12 +107,11 @@ The number of nodes in the list is in the range [1, 5 * 104].
 
 
 var reorderList = function(head) {
-    //console.log(head);
+    // Step 1: Find middle node
     const mid = getMid(head);           /* Time O(N) */
-    //console.log('head');
-    //console.log(head);
+    // Step 2: Reverse second half. Mid is the middle node. So start from middlenode and reverse te rmaining
     const reversedFromMid = reverse(mid);/* Time O(N) */
-    //console.log(head);
+    // Step 3: Merge first half and reversed half
     reorder(head, reversedFromMid);      /* Time O(N) */
 };
 
@@ -78,7 +122,7 @@ const getMid = (head) => {
         slow = slow.next;
         fast = fast.next.next;
     }
-    console.log(slow)
+    // slow ends at middle
     return slow;
 }
 
@@ -101,17 +145,17 @@ const reorder = (l1, l2) => {
     let [ first, next, second ] = [ l1, null, l2 ];
     console.log(l1)
     while (second.next) {       //as second is alwaus<= first       /* Time O(N) */
-        //console.log('************')
+        // save first list next node
         next = first.next;
-        //console.log(next)
+        // insert node from second list
         first.next = second;
-        //console.log(first)
+        // move first pointer
         first = next;
-        //console.log(first)
+        // save second list next node
         next = second.next;
-        //console.log(next)
+        // connect second node to first node
         second.next = first;
-        //console.log(second)
+        // move second pointer
         second = next;
         //console.log(second)
         //console.log('----------')

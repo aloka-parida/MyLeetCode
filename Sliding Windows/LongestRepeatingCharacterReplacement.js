@@ -1,5 +1,6 @@
 /*  Neetcode
 https://www.youtube.com/watch?v=qkALRdedEhA
+https://www.youtube.com/watch?v=ExY8svHF_Eo
 You are given a string s and an integer k. You can choose any character of the string and change it to any other uppercase English character. You can perform this operation at most k times.
 
 Return the length of the longest substring containing the same letter you can get after performing the above operations.
@@ -30,8 +31,9 @@ var characterReplacement = (s, k) =>{
     let [left,max,map]=[0,0, new Map()];
 
     for (let right=0; right<s.length; right++){
+        // Current window size
         let len= right-left+1;
-        map.set(s[right], 1 + (map.get(s[right])||0));// put each character and count
+        map.set(s[right], 1 + (map.get(s[right])||0));// put current character and count
         if((len - Math.max(...map.values()))>k){// if len- max character count>k we are done with left pointer, increase one to check next max
             map.set(s[left], map.get(s[right]) -1) // as left pointer moved 1 place we need to deduct the count of that char
             left++
@@ -43,5 +45,5 @@ var characterReplacement = (s, k) =>{
 
  return max;
 };
-s = "AABABBA"
-console.log(characterReplacement(s,1))
+s = "AABAABABBA";
+console.log(characterReplacement(s,2));

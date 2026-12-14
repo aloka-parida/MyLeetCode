@@ -1,4 +1,5 @@
 /*  Neetcode 
+https://www.youtube.com/watch?v=U2ppEzBaMck
 Given a string s, find the length of the longest 
 substring without repeating characters.
 
@@ -33,10 +34,13 @@ var lengthOfLongestSubstring = function(s) {
     let [left,right,max] =[0,0,0]
     let charSet = new Set(); // only to check repeating character to avoid loop.
     while(right <s.length){
+        // If current character already exists,
+        // shrink the window from the left
         if(charSet.has(s[right])){
             charSet.delete(s[left])
             left++;
         }
+        // Add current character to the set
         charSet.add(s[right])
         //console.log(charSet);
         max=Math.max(max, charSet.size);
