@@ -25,7 +25,18 @@ Constraints:
 
 1 <= intervals.length <= 105
 intervals[i].length == 2
--5 * 104 <= starti < endi <= 5 * 104 */
+-5 * 104 <= starti < endi <= 5 * 104 
+
+We need to remove the minimum number of intervals so that the remaining intervals do not overlap.
+
+When two intervals overlap:
+
+Remove one of them.
+Keep the interval that ends earlier (smaller end value).
+Keeping the smaller end gives more room for future intervals and minimizes future overlaps.
+
+
+*/
 
 
 /**
@@ -33,16 +44,49 @@ intervals[i].length == 2
  * @return {number}
  */
 var eraseOverlapIntervals = function(intervals) {
-    intervals.sort((a,b)=>a[0]-b[0]);
+
+    // Sort intervals by start time
+    intervals.sort((a, b) => a[0] - b[0]);
+
+    // Take the first interval as the current interval to compare against
     let prev = intervals.shift();
-    let [len,count]= [intervals.length, 0];
-    for (i=0; i<len; i++){
-        if(prev[1] <= intervals[i][0])
-            prev=intervals[i];
-        else{
+
+    // len = number of remaining intervals
+    // count = number of intervals removed
+    let [len, count] = [intervals.length, 0];
+
+    // Iterate through remaining intervals
+    for (let i = 0; i < len; i++) {
+
+        // Case 1:
+        // No overlap
+        // Example:
+        // prev = [1,2]
+        // current = [3,4]
+        if (prev[1] <= intervals[i][0]) {
+
+            // Move prev forward
+            prev = intervals[i];
+
+        } else {
+
+            // Case 2:
+            // Overlap exists
+            // Example:
+            // prev = [1,4]
+            // current = [2,5]
             count++;
-            prev[1] = Math.min(prev[1], intervals[i][1]) // min will cut
+
+            // Keep the interval with the smaller ending time.
+            // This gives maximum space for future intervals.
+            //
+            // Example:
+            // [1,4] and [2,3]
+            // Keep [2,3] because it ends earlier.
+            prev[1] = Math.min(prev[1], intervals[i][1]);
         }
     }
+
+    // Return minimum intervals removed
     return count;
 };

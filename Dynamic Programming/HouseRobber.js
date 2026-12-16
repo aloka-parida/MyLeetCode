@@ -29,13 +29,35 @@ Constraints:
  * @param {number[]} nums
  * @return {number}
  */
+/*
+At each house, you have only two choices:
+
+Rob the current house
+
+Add current money to the best amount from 2 houses back.
+maxVal[i-2] + nums[i]
+
+Skip the current house
+
+Keep the best amount from the previous house.
+maxVal[i-1]
+*/
 var rob = function(nums) {
-    if(nums.length<2) return nums[0];
-    let maxVal=[]
-    maxVal[0]= nums[0]; // set first and second value out of for loop and then apply formula Math.max(maxVal[i-2]+nums[i], maxVal[i-1]);
-    maxVal[1]= Math.max(nums[0], nums[1])
-    for(i=2; i<nums.length; i++){
-        maxVal[i]= Math.max(maxVal[i-2]+nums[i], maxVal[i-1]);
+    if (nums.length === 1) return nums[0];
+
+    // First house: if this is the Only option is to rob it
+    let prev2 = nums[0];
+    // Second house: Choose whichever house has more money
+    let prev1 = Math.max(nums[0], nums[1]);
+    // Start from third house
+    for (let i = 2; i < nums.length; i++) {
+        // suppose rob 3rd house(nums[i]) then you can  rob 1st as well. So check the 
+        //max between 1+3 and 2
+        let current = Math.max(prev2 + nums[i], prev1);
+
+        prev2 = prev1;
+        prev1 = current;
     }
-return maxVal[nums.length-1];
+
+    return prev1;
 };

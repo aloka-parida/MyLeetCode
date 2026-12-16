@@ -41,20 +41,53 @@ var insert = function(intervals, newInterval) {
     for(i=0; i<len; i++){
         
         //if new interval greater than current interval then insert interval
+        // CASE 1:
+        // New interval starts AFTER current interval ends.
+        // No overlap.
+        //
+        // Example:
+        // current = [1,3]
+        // new     = [5,7]
+        //
+        // Keep current interval and continue searching.
         if (newInterval[0]> intervals[i][1])
             res.push(intervals[i])
+        // CASE 2:
+        // New interval ends BEFORE current interval starts.
+        // No overlap and we've found the insertion point.
+        //
+        // Example:
+        // new     = [2,4]
+        // current = [6,8]
+        //
+        // Since intervals are sorted,
+        // all remaining intervals will come after current.
         //if new interval is less than intervals
         else if(newInterval[1]< intervals[i][0]){
+            // Insert merged new interval
+            // Add all remaining intervals
              res.push(newInterval,...intervals.slice(i))
              return res;
         }
         //if new interval overlaps
+        // CASE 3:
+        // Intervals overlap.
+        //
+        // Example:
+        // current = [1,3]
+        // new     = [2,5]
+        //
+        // Merge them by expanding newInterval.
         else{
+            // Take smaller start
             newInterval[0]= Math.min(newInterval[0],intervals[i][0])
+            // Take larger end
             newInterval[1]= Math.max(newInterval[1],intervals[i][1])
         }
     }
-    //there may be multiple overlapping so push after loop completes
+    // If we reach here,
+    // either newInterval belongs at the end
+    // or it absorbed several overlapping intervals.
     res.push(newInterval);
     return res;
 };

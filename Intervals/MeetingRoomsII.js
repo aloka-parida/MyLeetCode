@@ -25,6 +25,14 @@ Input: intervals = [(0,30),(5,10),(10,15)]
 [0,5,10]
 [10,15,30]
 
+
+Store all start times separately.
+Store all end times separately.
+Sort both arrays.
+Use two pointers:
+i → current meeting start
+endpos → earliest meeting ending
+
  */
 
 var meetingRoomsRequired = (intervals) =>{

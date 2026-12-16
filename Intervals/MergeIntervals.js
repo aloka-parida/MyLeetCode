@@ -23,22 +23,65 @@ Constraints:
 1 <= intervals.length <= 104
 intervals[i].length == 2 */
 
+/*
+Sort intervals by their start time.
+Keep the first interval in the result.
+Compare each new interval with the last interval in the result.
+If they overlap, merge them by updating the ending value.
+If they don't overlap, add the interval as-is.
+*/
 /**
  * @param {number[][]} intervals
  * @return {number[][]}
  */
 var merge = function(intervals) {
-    intervals.sort((a,b)=>a[0]-b[0]);  // Sort by forst index
-    result=[intervals.shift()]; // create an array of array with first array and  update the orinal array without first array(shift())
 
-     for(let interval of intervals){
-         if(result[result.length-1][1]>=interval[0]){ // if previous array max number > second array first number then overlap happens
-            result[result.length-1][1] = Math.max(result[result.length-1][1], interval[1]) // In overlap replace the second number with max from prev and curr. First number will be less as it's sorted array
-         }
-            else
-                result.push(interval) // if no overlap push it as it is
+    // Sort intervals by starting value
+    // Example:
+    // [[8,10],[1,3],[2,6]]
+    // becomes:
+    // [[1,3],[2,6],[8,10]]
+    intervals.sort((a, b) => a[0] - b[0]);
 
-     }
-     return result;
+    // Start result with the first interval
+    // shift() removes and returns the first element
+    let result = [intervals.shift()];
+
+    // Process remaining intervals one by one
+    for (let interval of intervals) {
+
+        // Get the last interval currently in result
+        let lastInterval = result[result.length - 1];
+
+        // Check for overlap
+        //
+        // Example:
+        // lastInterval = [1,3]
+        // interval     = [2,6]
+        //
+        // Since 3 >= 2, they overlap
+        if (lastInterval[1] >= interval[0]) {
+
+            // Merge the intervals
+            // Start remains the same because array is sorted.
+            // Only update the end value with the larger ending point.
+            //
+            // Example:
+            // [1,3] and [2,6]
+            // becomes [1,6]
+            lastInterval[1] = Math.max(lastInterval[1], interval[1]);
+
+        } else {
+
+            // No overlap
+            //
+            // Example:
+            // [1,6] and [8,10]
+            //
+            // Add current interval as a new interval
+            result.push(interval);
+        }
+    }
+
+    return result;
 };
-

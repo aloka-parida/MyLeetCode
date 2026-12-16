@@ -35,19 +35,36 @@ n == grid[i].length
 1 <= m, n <= 300
 grid[i][j] is '0' or '1'. */
 
+/*
+Every time we find an unvisited land cell (1), we have discovered a new island.
+Run DFS from that cell and mark all connected land cells as visited.
+Increase the island count by 1.
+Continue scanning the grid.
+
+Traverse the grid cell by cell. Whenever an unvisited land cell (1) is 
+found, increment the island count and use DFS to mark all connected land 
+cells as visited, ensuring the same island is counted only once.
+2 2 0 0 0
+2 2 0 0 0
+0 0 2 0 0
+0 0 0 2 2
+
+ */
 /**
  * @param {character[][]} grid
  * @return {number}
  */
 var numIslands = function(grid) {
+    // Get total rows and columns
     let [rows,columns,noOfIsland] = [grid.length, grid[0].length,0]
-    let directions =[[1,0],[-1,0],[0,1],[0,-1]]  // right,left, up,down
+    let directions =[[1,0],[-1,0],[0,1],[0,-1]]  // Possible directions: right,left, up,down
 
-
+    // DFS function to visit all connected land cells
     var dfs = (i,j) =>{
         grid[i][j]=2 //to mark visited
         let x,y
         for(dir of directions){
+            // Calculate neighbor coordinates
             x= i + dir[0]
             y= j + dir[1]
             if(x>=0 && x<rows && y>=0 && y<columns && grid[x][y]==1) // check if valid, should not be visited and out of boundary

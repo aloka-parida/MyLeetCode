@@ -31,7 +31,7 @@ Follow up: If this function is called many times, how would you optimize it? */
  * @param {number} n - a positive integer
  * @return {number} - a positive integer
  */
-var reverseBits = function(n, revbit = 0) {
+var reverseBits = function(n) {
     bit=0; //32 0s
     let revbit=0;
     for (i=0; i<32; i++){

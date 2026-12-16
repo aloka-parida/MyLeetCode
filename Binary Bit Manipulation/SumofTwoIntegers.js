@@ -16,7 +16,17 @@ Output: 5
 
 Constraints:
 
--1000 <= a, b <= 1000 */
+-1000 <= a, b <= 1000 
+
+Operator	        Meaning	            Example
+    ^	    XOR (add without carry)	1 ^ 1 = 0, 1 ^ 0 = 1
+    &	    AND (find carry bits)	1 & 1 = 1
+    <	    Left shift (move carry to next position)	001 << 1 = 010
+
+XOR computes the sum of two numbers without considering carries, while AND followed by a left shift computes the carry bits. 
+We repeatedly add the partial sum and carry until no carry remains, at which point the result is the final sum.
+
+*/
 /**
  * @param {number} a
  * @param {number} b

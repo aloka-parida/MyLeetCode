@@ -26,7 +26,20 @@ n == nums.length
 1 <= n <= 104
 0 <= nums[i] <= n
 All the numbers of nums are unique. */
+/*
+XOR Property
+a^b=b^a  //Commutative
+a^0=a  //Xor with 0 is always the number
+a^a=0 //XOR with self is 0
+a ^ a = 0
+e.g 5 ^ 5 = 0
 
+Order doesn't matter:
+1 ^ 2 ^ 3
+=
+3 ^ 1 ^ 2
+
+*/
 /**
  * @param {number[]} nums
  * @return {number}
@@ -44,6 +57,7 @@ All the numbers of nums are unique. */
 var missingNumber = function(nums) {
     let missingno=0;
     for(i=0; i<=nums.length; i++){
+        // XOR index and value.
         missingNumber ^= i ^ nums[i];//All matching nos became 0 only mising no will stay as it is  XOR operator
     }
     return missingNumber;

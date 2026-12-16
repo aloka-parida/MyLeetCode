@@ -21,6 +21,8 @@ Explanation:
 4 --> 100
 5 --> 101
  
+The formula is 1+dp[n-offset]
+offset = 1,2,4,8,16 ... offset is power of 2.
 
 Constraints:
 
